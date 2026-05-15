@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Panel de Administración{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <h1 class="fw-bold">Reporte de Riesgo Académico</h1>
+        <p class="text-muted">Lista de estudiantes ordenados por nivel de estrés predictivo.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="glass-card">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Matrícula</th>
+                            <th>Estudiante</th>
+                            <th>Correo</th>
+                            <th>Promedio Estrés</th>
+                            <th>Nivel de Riesgo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in students %}
+                        <tr>
+                            <td class="fw-bold text-secondary">{{ item.student.matricula }}</td>
+                            <td>{{ item.student.first_name }} {{ item.student.last_name }}</td>
+                            <td>{{ item.student.email }}</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="progress flex-grow-1 me-3" style="height: 10px; background: rgba(255,255,255,0.1);">
+                                        <div class="progress-bar {% if item.avg > 66 %}bg-danger{% elif item.avg > 33 %}bg-warning{% else %}bg-success{% endif %}" 
+                                             role="progressbar" style="width: {{ item.avg }}%"></div>
+                                    </div>
+                                    <span>{{ item.avg }}%</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge {% if 'Profundo' in item.risk %}bg-danger{% elif 'Moderado' in item.risk %}bg-warning text-dark{% else %}bg-success{% endif %} p-2">
+                                    {{ item.risk }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{% url 'manual_alert' item.student.id %}" class="btn btn-sm btn-outline-warning">
+                                    <i class="bi bi-envelope-exclamation me-1"></i>Enviar Alerta
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">No hay estudiantes registrados aún.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

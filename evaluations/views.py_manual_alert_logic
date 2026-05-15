@@ -1,0 +1,15 @@
+@login_required
+def manual_alert(request, student_id):
+    if not request.user.is_staff:
+        return redirect('dashboard')
+        
+    student = Student.objects.get(id=student_id)
+    last_eval = student.evaluations.order_by('-date').first()
+    
+    if last_eval:
+        send_alert_email(student, last_eval)
+        messages.success(request, f"Alerta enviada correctamente a {student.first_name}.")
+    else:
+        messages.error(request, f"El estudiante {student.first_name} no tiene evaluaciones aún.")
+        
+    return redirect('admin_report')

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Iniciar Sesión{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-5">
+        <div class="glass-card">
+            <div class="text-center mb-5">
+                <i class="bi bi-person-circle display-4 text-primary"></i>
+                <h2 class="fw-bold mt-3">¡Bienvenido de nuevo!</h2>
+                <p class="text-muted">Ingresa tus credenciales para continuar.</p>
+            </div>
+            
+            <form method="post">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-premium">Iniciar Sesión</button>
+                </div>
+            </form>
+            
+            <div class="text-center mt-4">
+                <p class="mb-0">¿No tienes cuenta? <a href="{% url 'register' %}" class="text-primary text-decoration-none fw-semibold">Regístrate aquí</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

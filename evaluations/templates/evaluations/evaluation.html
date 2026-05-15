@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Nueva Evaluación{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="glass-card">
+            <h2 class="fw-bold mb-4">Evaluación de Estrés Académico</h2>
+            <p class="text-white-50 mb-5">Por favor, responde honestamente. Tus datos son confidenciales y se utilizan para predecir tu riesgo académico.</p>
+
+            <form method="post" id="evaluationForm">
+                {% csrf_token %}
+                
+                {% regroup questions by get_category_display as categorized_questions %}
+                
+                {% for category in categorized_questions %}
+                    <div class="mb-5">
+                        <h4 class="text-primary border-bottom border-secondary pb-2 mb-4">{{ category.grouper }}</h4>
+                        {% for question in category.list %}
+                            <div class="mb-4 p-3 rounded" style="background: rgba(255,255,255,0.02);">
+                                <label class="form-label d-block mb-3 fw-semibold">{{ question.text }}</label>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="text-white-50 small">Nunca</span>
+                                    <div class="btn-group" role="group">
+                                        {% for i in "12345" %}
+                                            <input type="radio" class="btn-check" name="question_{{ question.id }}" id="q{{ question.id }}_{{ i }}" value="{{ i }}" required>
+                                            <label class="btn btn-outline-secondary px-3" for="q{{ question.id }}_{{ i }}">{{ i }}</label>
+                                        {% endfor %}
+                                    </div>
+                                    <span class="text-white-50 small">Siempre</span>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                <div class="d-grid gap-2 mt-5">
+                    <button type="submit" class="btn btn-premium btn-lg">Finalizar y Calcular Riesgo</button>
+                    <a href="{% url 'dashboard' %}" class="btn btn-link text-white text-decoration-none">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .btn-group .btn {
+        border-color: var(--glass-border);
+        color: #94a3b8;
+    }
+    .btn-check:checked + .btn {
+        background-color: var(--primary);
+        border-color: var(--primary);
+        color: white;
+    }
+    .btn-group .btn:hover {
+        background-color: rgba(99, 102, 241, 0.2);
+    }
+</style>
+{% endblock %}

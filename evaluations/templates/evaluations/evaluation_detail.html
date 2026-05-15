@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle de Evaluación{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="glass-card">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <h2 class="fw-bold mb-0">Detalle de la Evaluación</h2>
+                <a href="{% url 'dashboard' %}" class="btn btn-outline-light btn-sm">Volver</a>
+            </div>
+
+            <div class="row mb-5 text-center">
+                <div class="col-md-6 border-end border-secondary">
+                    <h5 class="text-white-50">Fecha</h5>
+                    <p class="h4">{{ evaluation.date|date:"d M Y, H:i" }}</p>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="text-white-50">Nivel Heurístico</h5>
+                    <p class="h4 text-primary">{{ evaluation.heuristic_level }}</p>
+                </div>
+            </div>
+
+            <h4 class="text-primary border-bottom border-secondary pb-2 mb-4">Respuestas Detalladas</h4>
+            <div class="list-group list-group-flush">
+                {% for answer in answers %}
+                <div class="list-group-item bg-transparent text-white border-secondary py-3 px-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <small class="text-white-50 d-block mb-1">{{ answer.question.get_category_display }}</small>
+                            <span>{{ answer.question.text }}</span>
+                        </div>
+                        <div class="h5 mb-0 text-primary fw-bold">
+                            {{ answer.value }} / 5
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

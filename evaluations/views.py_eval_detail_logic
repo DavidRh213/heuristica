@@ -1,0 +1,12 @@
+@login_required
+def evaluation_detail(request, eval_id):
+    evaluation = Evaluation.objects.get(id=eval_id)
+    # Security check: Students can only see their own evaluations
+    if not request.user.is_staff and evaluation.student != request.user:
+        return redirect('dashboard')
+        
+    answers = evaluation.answers.all().select_related('question')
+    return render(request, 'evaluations/evaluation_detail.html', {
+        'evaluation': evaluation,
+        'answers': answers
+    })
